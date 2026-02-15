@@ -1,8 +1,10 @@
 import uuid
 from uuid import UUID
+from decimal import Decimal
 from django.db import models
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from .enums import TipoOperacao
 
 class Saldo(models.Model):
     class TipoSaldo(models.IntegerChoices):
@@ -25,3 +27,12 @@ class Saldo(models.Model):
 
     def get_all_saldo_by_conta(identificador_conta: UUID) -> models.QuerySet:
         return Saldo.objects.filter(conta__identificador_conta = identificador_conta)
+
+    def update_saldo(valor: Decimal, identificador_conta: UUID, tipo_saldo: TipoSaldo, tipo_operacao: TipoOperacao):
+        saldo_atualizar = Saldo.objects.get(models.Q(conta__identificador_conta = identificador_conta) & models.Q(tipo_saldo = tipo_saldo))
+        if tipo_operacao is TipoOperacao.CREDITO:
+            saldo_atualizar.valor += valor
+            saldo_atualizar.save()
+        elif tipo_operacao is TipoOperacao.DEBITO:
+            saldo_atualizar.valor -= valor
+            saldo_atualizar.save()
