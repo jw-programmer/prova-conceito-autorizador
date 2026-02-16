@@ -1,6 +1,7 @@
 import uuid
 from decimal import Decimal
 from django.db import models
+from autorizacao.exceptions import BusinessException
 from saldoextrato.models import Saldo
 from saldoextrato.enums import TipoOperacao
 
@@ -37,7 +38,10 @@ class Conta(models.Model):
         return Saldo.get_all_saldo_by_conta(self.identificador_conta).get(tipo_saldo=Saldo.TipoSaldo.BLOQUEADO_JURIDICAMENTE).valor
 
     def obter_conta_por_metadados_conta(agencia: int, numero_conta: int):
-        return Conta.objects.get(models.Q(agencia = agencia) & models.Q(numero_conta = numero_conta))
+        try:
+            return Conta.objects.get(models.Q(agencia = agencia) & models.Q(numero_conta = numero_conta))
+        except models.ObjectDoesNotExist:
+            raise BusinessException(f"Conta não encontrada: agência: {agencia}, conta: {numero_conta}")
 
     def creditar(self, valor: Decimal):
         Saldo.update_saldo(valor, self.identificador_conta, Saldo.TipoSaldo.DISPONIVEL, TipoOperacao.CREDITO)
