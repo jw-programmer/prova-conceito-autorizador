@@ -42,7 +42,7 @@ class Conta(models.Model):
     def creditar(self, valor: Decimal):
         Saldo.update_saldo(valor, self.identificador_conta, Saldo.TipoSaldo.DISPONIVEL, TipoOperacao.CREDITO)
 
-    def debitar(self, valor):
+    def debitar(self, valor: Decimal):
         Saldo.update_saldo(valor, self.identificador_conta, Saldo.TipoSaldo.DISPONIVEL, TipoOperacao.DEBITO)
 
     def bloquear(self, valor, tipo_bloqueio: str):

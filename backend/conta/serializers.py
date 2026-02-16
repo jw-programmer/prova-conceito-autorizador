@@ -9,5 +9,5 @@ class ContaSerializer(serializers.ModelSerializer):
 
 class TransferenciaTransacaoSerializer(transacoes.TransacaoSerializer):
     conta_pagadora = ContaSerializer()
-    conta_recebedore = ContaSerializer()
+    conta_recebedora = ContaSerializer()
     valor = serializers.DecimalField(max_digits=18, decimal_places=2)
