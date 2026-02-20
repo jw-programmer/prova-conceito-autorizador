@@ -13,7 +13,7 @@ class Saldo(models.Model):
         BLOQUEADO_JURIDICAMENTE = 3
 
     saldo_id = models.UUIDField(primary_key=True, default=uuid.uuid4)
-    valor = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
+    valor = models.DecimalField(max_digits=18, decimal_places=2, default=0.00)
     tipo_saldo = models.IntegerField(choices=TipoSaldo)
     data_atualizacao = models.DateTimeField(auto_now=True)
     conta = models.ForeignKey("conta.Conta", on_delete=models.PROTECT)

@@ -17,7 +17,7 @@ class TransacaoTest(TestCase):
     def test_can_execute_transacation(self):
         """um método executado com o decorator, preenche o Log Corretamente"""
         @transacao
-        def metodo_teste(codigo_ttr, transacaoSerializer):
+        def metodo_teste(codigo_ttr, transacaoSerializer, **kwargs):
             return AutorizacaoSerializer(
                 data={
                     "transacao": 1,
