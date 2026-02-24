@@ -1,3 +1,17 @@
-from django.shortcuts import render
+import datetime
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from .models import Lancamento
+from .serializers import SolicticaoExtratoSerializer, AutorizacaoExtratoSerializer, LancamentoSerializer
+from .executores import _executor_obter_extrato_lancamentos
+from autorizacao.exceptions import BusinessException
+class LancamentoView(APIView):
+    
+    def get(self, request, format=None):
+        transacao = SolicticaoExtratoSerializer(data= request.query_params.dict())
+        autorizacao = _executor_obter_extrato_lancamentos(2, transacao)
+        if autorizacao.is_valid():
+            return Response(data=autorizacao.initial_data)
+        else:
+            raise BusinessException("Erro no objeto de autorizacão retornado")
 
-# Create your views here.

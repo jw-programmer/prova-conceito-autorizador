@@ -64,8 +64,8 @@ def _executor_transacao_interna(codigo_transacao: int, transacao:TransferenciaTr
     # gerando autorizacao
     return AutorizacaoSerializer(
             data={
-                "transacao": transacao.data,
-                "nsu": uuid.uuid4(),
+                "transacao": transacao.initial_data,
+                "nsu": kwargs["nsu"],
                 "data_execucao": datetime.datetime.now() 
                 }
             )

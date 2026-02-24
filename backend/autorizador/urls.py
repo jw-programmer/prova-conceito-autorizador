@@ -19,7 +19,6 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 
 from conta import views
-
 # Create a router and register our ViewSets with it.
 # router = DefaultRouter()
 # router.register(r"realizar_transferencia", views.requisitar_transacao_interna, basename="transferencia")
@@ -27,4 +26,5 @@ from conta import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("contas/", views.requisitar_transacao_interna),
+    path("lancamento/", include('lancamento.urls'))
 ]

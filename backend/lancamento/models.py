@@ -1,4 +1,5 @@
 import uuid
+import datetime
 from decimal import Decimal
 from django.db import models
 
@@ -17,3 +18,7 @@ class Lancamento(models.Model):
     conta_lancamento = models.ForeignKey("conta.Conta", on_delete=models.PROTECT)
     saldo_lancamento = models.ForeignKey("saldoextrato.Saldo", on_delete=models.PROTECT)
     observacao = models.TextField()
+
+    def obter_extrato(identificador_conta: uuid.UUID, data_inicial: datetime.datetime, data_final:datetime.datetime):
+        return Lancamento.objects.filter(conta_lancamento__identificador_conta= identificador_conta, 
+        data_hora_lancamento__range= (data_inicial, data_final))
