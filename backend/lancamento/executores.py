@@ -16,9 +16,14 @@ def _executor_obter_extrato_lancamentos(codigo_transacao: int, transacao:Solicti
 
         lancamentos_serializados = LancamentoSerializer(instance=lancamentos, many=True)
 
-        return AutorizacaoExtratoSerializer(data={
+        response = AutorizacaoExtratoSerializer(data={
                 "lancamentos": lancamentos_serializados.data,
                 "transacao": transacao.data,
                 "nsu": kwargs["nsu"],
                 "data_execucao": datetime.datetime.now() 
                 })
+        
+        if(response.is_valid()):
+            return response
+        else:
+            raise BusinessException("Problemas na mensagem de autorizacao")

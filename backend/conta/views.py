@@ -17,10 +17,7 @@ from .serializers import TransferenciaTransacaoSerializer
 def requisitar_transacao_interna(request):
     transacao = TransferenciaTransacaoSerializer(data=request.data)
     autorizacao = _executor_transacao_interna(CodigosTransacao.REALIZAR_TRANSGERENCIA_INTERNA.value, transacao)
-    if autorizacao.is_valid():
-        return Response(data=autorizacao.data)
-    else:
-        raise BusinessException("Erro no objeto de autorizacão retornado")
+    return Response(data=autorizacao.data)
     
 
 @transacao
@@ -62,10 +59,15 @@ def _executor_transacao_interna(codigo_transacao: int, transacao:TransferenciaTr
     )
 
     # gerando autorizacao
-    return AutorizacaoSerializer(
+    response =  AutorizacaoSerializer(
             data={
                 "transacao": transacao.initial_data,
                 "nsu": kwargs["nsu"],
                 "data_execucao": datetime.datetime.now() 
                 }
             )
+
+    if response.is_valid():
+        return response
+    else:
+        raise BusinessException("Erro no objeto de autorizacão retornado")
