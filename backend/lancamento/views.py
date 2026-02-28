@@ -10,4 +10,3 @@ class LancamentoView(APIView):
         transacao = SolicticaoExtratoSerializer(data= request.query_params.dict())
         autorizacao = _executor_obter_extrato_lancamentos(2, transacao)
         return Response(data=autorizacao.initial_data)
-
