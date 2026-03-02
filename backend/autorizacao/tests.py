@@ -7,12 +7,6 @@ from .transacao_autorizada import transacao
 
 # Create your tests here.
 class TransacaoTest(TestCase):
-    def setUp(self):
-        Transacao.objects.create(ttrcod=1, 
-        caminho_transacao="autorizacao.serializer.Transacao", 
-        caminho_autorizacao="autorizacao.serializer.Autorizacao", 
-        caminho_executor="autorizacao.controller.Trasancao", 
-        transacao_habilitada=True)
 
     def test_can_execute_transacation(self):
         """um método executado com o decorator, preenche o Log Corretamente"""

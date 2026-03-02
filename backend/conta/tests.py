@@ -30,12 +30,6 @@ class ContaTest(TestCase):
         self.saldos = Saldo.objects.filter(conta=self.nova_conta)
         self.saldos_pagadores = Saldo.objects.filter(conta=self.nova_pagadora)
 
-        Transacao.objects.create(ttrcod=1, 
-        caminho_transacao="autorizacao.serializer.Transacao", 
-        caminho_autorizacao="autorizacao.serializer.Autorizacao", 
-        caminho_executor="autorizacao.controller.Trasancao", 
-        transacao_habilitada=True)
-
      def test_can_get_saldo_disponivel(self):
         disponivel = self.saldos.get(tipo_saldo=Saldo.TipoSaldo.DISPONIVEL)
         disponivel.valor = 100.00

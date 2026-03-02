@@ -9,6 +9,7 @@ djangorestframework = "*"
 markdown = "*"
 django-filter = "*"
 drf-spectacular = "*"
+reportlab = "*"
 
 [dev-packages]
 
